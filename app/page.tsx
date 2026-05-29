@@ -1,184 +1,125 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
-  const [open, setOpen] = useState(false)
-  const [activeImage, setActiveImage] = useState<number | null>(null)
-
-  const images = Array.from({ length: 35 })
+  const whatsappLink =
+    "https://wa.me/447440157606?text=Hi%20LJ%20Group%20Solutions,%20I%20would%20like%20a%20quote%20for%20a%20project.";
 
   return (
-    <main className="min-h-screen bg-gray-100 text-gray-900">
+    <main className="font-sans bg-white">
 
-      {/* Navbar */}
-      <nav className="bg-black text-white px-8 py-5 flex justify-between items-center">
-
+      {/* NAVBAR - Clean */}
+      <nav className="fixed top-0 w-full z-[9999] bg-white flex justify-between items-center px-6 py-5 shadow-md border-b">
         <div className="flex items-center gap-4">
-
-          <img
-            src="/logo.png"
-            alt="Logo"
-            className="w-14 h-14 object-contain"
-          />
-
-          <h1 className="text-2xl font-bold">
-            LJ Group Solutions
+          <Image src="/logo.png" alt="logo" width={50} height={50} />
+          <h1 className="font-black text-[#071133] text-2xl md:text-4xl tracking-[-1px]">
+            LJ GROUP SOLUTIONS
           </h1>
-
         </div>
 
-        <div className="flex gap-6 text-sm md:text-base">
-
-          <button
-            onClick={() => setOpen(true)}
-            className="hover:text-gray-300"
-          >
-            Projects
-          </button>
-
-          <a href="#services" className="hover:text-gray-300">
-            Services
-          </a>
-
-          <a href="#about" className="hover:text-gray-300">
-            About Us
-          </a>
-
-          <a href="#contact" className="hover:text-gray-300">
-            Contact
-          </a>
-
+        {/* Menu */}
+        <div className="flex gap-4 md:gap-9 font-semibold text-[#071133] text-sm md:text-lg overflow-x-auto whitespace-nowrap py-1">
+          <a href="#services" className="hover:text-[#25D366] transition">Services</a>
+          <Link href="/projects" className="hover:text-[#25D366] transition">Projects</Link>
+          <a href="#about" className="hover:text-[#25D366] transition">About</a>
+          <a href="#contact" className="hover:text-[#25D366] transition">Contact</a>
         </div>
-
       </nav>
 
-      {/* Hero */}
-      <section className="bg-gray-900 text-white text-center py-24 px-6">
+      {/* HERO */}
+      <section className="pt-44 pb-28 px-6 text-center bg-gradient-to-b from-white to-gray-50">
+        <h1 className="text-5xl md:text-7xl font-black text-[#071133] leading-tight tracking-tight">
+          Construction &amp; Drylining<br />Specialists
+        </h1>
 
-        <h2 className="text-5xl font-bold mb-6">
-          Professional Construction Services
-        </h2>
-
-        <p className="text-xl max-w-3xl mx-auto">
-          We provide high-quality construction services including ceilings,
-          partition walls, and general building works across residential and commercial projects.
-        </p>
-
-      </section>
-
-      {/* Services */}
-      <section id="services" className="py-20 px-8 max-w-6xl mx-auto">
-
-        <h3 className="text-4xl font-bold text-center mb-14">
-          Our Services
-        </h3>
-
-        <div className="grid md:grid-cols-3 gap-8">
-
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h4 className="text-2xl font-bold mb-4">Construction Works</h4>
-            <p>General construction services carried out by experienced professionals.</p>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h4 className="text-2xl font-bold mb-4">Ceiling Systems</h4>
-            <p>Suspended ceilings and modern ceiling installations.</p>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h4 className="text-2xl font-bold mb-4">Partition Walls</h4>
-            <p>Strong and precise partition wall systems for all property types.</p>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ABOUT US */}
-      <section id="about" className="py-20 px-8 max-w-4xl mx-auto text-center">
-
-        <h3 className="text-4xl font-bold mb-6">
-          About Us
-        </h3>
-
-        <p className="text-lg text-gray-700">
-          LJ Group Solutions has been operating in the construction industry for many years and is supported by a highly skilled and experienced team delivering reliable, high-quality construction services across London and surrounding areas.
-        </p>
-
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="py-20 px-8 text-center bg-gray-100">
-
-        <h3 className="text-4xl font-bold mb-6">Contact Us</h3>
-
-        <p className="text-lg mb-2">
-          Email: info.ljgroupsolutions@gmail.com
-        </p>
-
-        <p className="text-lg mb-8">
-          Phone: +44 7440 157606
+        <p className="mt-8 text-gray-800 text-xl md:text-3xl max-w-5xl mx-auto leading-relaxed font-semibold">
+          Delivering high-end construction, drylining, partitions, ceilings, and interior systems across London.
         </p>
 
         <a
-          href="https://wa.me/447440157606"
+          href={whatsappLink}
           target="_blank"
-          className="bg-green-600 text-white px-8 py-4 rounded-xl text-lg hover:bg-green-700 inline-block"
+          className="inline-block mt-12 bg-[#25D366] hover:bg-[#20ba5a] text-white px-12 py-6 rounded-full font-bold text-xl md:text-2xl shadow-xl hover:scale-105 transition-all"
         >
-          Request a Quote on WhatsApp
+          Request a Quote
         </a>
-
       </section>
 
-      {/* PROJECTS MODAL */}
-      {open && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 z-50 p-6 overflow-auto">
-
-          <button
-            onClick={() => {
-              setOpen(false)
-              setActiveImage(null)
-            }}
-            className="text-white text-2xl mb-6"
-          >
-            ✕ Close
-          </button>
-
-          <div className="grid md:grid-cols-3 gap-6">
-
-            {images.map((_, index) => (
-              <img
-                key={index}
-                src={`/projects/project${index + 1}.jpg`}
-                onClick={() => setActiveImage(index + 1)}
-                className="w-full h-64 object-cover rounded-xl cursor-pointer hover:scale-105 transition"
-              />
-            ))}
-
+      {/* SERVICES */}
+      <section id="services" className="py-28 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="p-12 md:p-14 bg-[#071133] text-white rounded-3xl shadow-2xl mb-16">
+            <h3 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+              Construction & Interior Specialists
+            </h3>
+            <p className="text-gray-100 text-lg md:text-2xl leading-relaxed font-medium">
+              We deliver complete construction solutions from structural works to high-end drylining systems across commercial and residential projects.
+            </p>
           </div>
 
-          {activeImage && (
-            <div className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50">
+          <h2 className="text-5xl md:text-6xl font-black text-center text-[#071133] mb-16 tracking-tight">
+            Our Services
+          </h2>
 
-              <button
-                onClick={() => setActiveImage(null)}
-                className="absolute top-5 right-5 text-white text-3xl"
-              >
-                ✕
-              </button>
-
-              <img
-                src={`/projects/project${activeImage}.jpg`}
-                className="max-w-full max-h-full rounded-xl"
-              />
-
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-8 md:p-10 border-2 border-gray-100 rounded-3xl hover:border-[#25D366] hover:shadow-2xl transition-all group">
+              <h3 className="font-black text-[#071133] text-2xl md:text-3xl mb-4">Construction & Refurbishment</h3>
+              <p className="text-gray-700 text-[17px] leading-relaxed">Full-scale building and renovation works tailored to modern standards with exceptional quality.</p>
             </div>
-          )}
 
+            <div className="p-8 md:p-10 border-2 border-gray-100 rounded-3xl hover:border-[#25D366] hover:shadow-2xl transition-all group">
+              <h3 className="font-black text-[#071133] text-2xl md:text-3xl mb-4">Metal Stud Partitions</h3>
+              <p className="text-gray-700 text-[17px] leading-relaxed">Precision-built internal wall systems for commercial and residential layouts.</p>
+            </div>
+
+            <div className="p-8 md:p-10 border-2 border-gray-100 rounded-3xl hover:border-[#25D366] hover:shadow-2xl transition-all group">
+              <h3 className="font-black text-[#071133] text-2xl md:text-3xl mb-4">Suspended Ceilings</h3>
+              <p className="text-gray-700 text-[17px] leading-relaxed">High-quality ceiling systems designed for modern interiors and commercial spaces.</p>
+            </div>
+
+            <div className="p-8 md:p-10 border-2 border-gray-100 rounded-3xl hover:border-[#25D366] hover:shadow-2xl transition-all group">
+              <h3 className="font-black text-[#071133] text-2xl md:text-3xl mb-4">Drylining Systems</h3>
+              <p className="text-gray-700 text-[17px] leading-relaxed">Fire-rated smooth wall systems with premium finish and superior sound insulation.</p>
+            </div>
+
+            <div className="p-8 md:p-10 border-2 border-gray-100 rounded-3xl hover:border-[#25D366] hover:shadow-2xl transition-all group">
+              <h3 className="font-black text-[#071133] text-2xl md:text-3xl mb-4">Tape & Jointing</h3>
+              <p className="text-gray-700 text-[17px] leading-relaxed">Seamless finishing for high-end wall quality and flawless surface preparation.</p>
+            </div>
+          </div>
         </div>
-      )}
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="py-28 px-6 bg-gray-50 text-center">
+        <h2 className="text-5xl md:text-6xl font-black text-[#071133] mb-10 tracking-tight">About Us</h2>
+        <p className="max-w-4xl mx-auto text-gray-800 text-xl md:text-2xl leading-relaxed font-semibold">
+          LJ GROUP SOLUTIONS provides professional construction, refurbishment, 
+          drylining, ceilings, partitions, decorating, and interior solutions 
+          across residential and commercial projects in London. 
+          With years of expertise and a strong commitment to quality, we deliver 
+          reliable and high-standard workmanship on every project.
+        </p>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-28 px-6 bg-[#071133] text-white text-center">
+        <h2 className="text-5xl md:text-6xl font-black mb-12 tracking-tight">Contact Us</h2>
+
+        <a href="tel:+447440157606" className="block text-2xl md:text-3xl mb-6 font-semibold">📞 +44 7440 157606</a>
+        <a href="mailto:info@ljgroupsolutions.com" className="block text-2xl md:text-3xl mb-12 font-semibold">✉️ info@ljgroupsolutions.com</a>
+
+        <a
+          href={whatsappLink}
+          target="_blank"
+          className="inline-block bg-[#25D366] hover:bg-[#20ba5a] text-white px-12 py-6 rounded-full font-bold text-xl md:text-2xl transition-all hover:scale-105"
+        >
+          WhatsApp Us
+        </a>
+      </section>
 
     </main>
-  )
+  );
 }
